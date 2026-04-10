@@ -17,8 +17,12 @@ module.exports = {
       overlay: false,
     },
   },
+  // FIX: Disable lazyCompilation for UMD builds to prevent race condition
+  // When lazyCompilation is true + output.library.type is 'umd',
+  // webpack tries to create the UMD wrapper before external dependencies
+  // (React, antd) are lazily-compiled and ready, causing first-load errors.
   experiments: {
-    lazyCompilation: true,
+    lazyCompilation: process.env.MODE !== 'umd' ? true : false,
   },
   output: {
     library: {
@@ -28,7 +32,7 @@ module.exports = {
   },
   externals: {
     react: "React",
-    antd: "antd",
+    "react-dom": "ReactDOM",
   },
   plugins: [
     new HtmlWebpackPlugin({

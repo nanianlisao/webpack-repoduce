@@ -1,10 +1,11 @@
 import React from "react";
-import { Button } from "antd";
+
 export default function () {
   return (
     <div>
       <h1>Page1</h1>
-      <Button>antd btn</Button>
+      <p>This is page 1 - loaded lazily!</p>
+      <button style={{padding: "10px 20px", fontSize: "16px"}}>Test Button</button>
     </div>
   );
 }
